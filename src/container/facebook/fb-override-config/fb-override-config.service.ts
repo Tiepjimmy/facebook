@@ -69,7 +69,7 @@ export class FbOverrideConfigService {
         });
 
         if (setting) {
-            throw new BadRequestException('Tài khoản không tồn tại!');
+            throw new BadRequestException('Cột hiển thị đã tồn tại!');
         }
 
 

@@ -7,6 +7,7 @@ import { UsersModule } from './container/facebook/users/users.module';
 import { ExtentionModule } from './container/facebook/extention/extention.module';
 import { AuthModule } from './container/facebook/auth/auth.module';
 import { FbOverrideConfigModule } from './container/facebook/fb-override-config/fb-override-config.module';
+import { ConfigTotalModule } from './container/facebook/config-total/config-total.module';
 import configuration from './config/configuration';
 
 
@@ -21,6 +22,7 @@ import configuration from './config/configuration';
     ExtentionModule,
     AuthModule,
     FbOverrideConfigModule,
+    ConfigTotalModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -18,4 +18,13 @@ export class ExtentionController {
         return this.extentionService
             .getConfig(dto.email);
     }
+
+    @Post('getConfigTotal')
+    async getConfigTotal(
+        @Body() dto: LoginDto
+    ){
+
+        return this.extentionService
+            .getConfigTotal(dto.email);
+    }
 }

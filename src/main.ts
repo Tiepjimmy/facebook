@@ -17,6 +17,7 @@ async function bootstrap() {
     origin: [
       'http://171.254.94.233:8088',
       'http://localhost:5173',
+      'http://localhost:5174',
       'chrome-extension://ffmoaapbnaedainohnlefihmdnpgalpb',
       'chrome-extension://mkhjeamkgkmgipjlpjidpjncbjmpjegd',
       'chrome-extension://dgcmcmohohlkbablicflebmceonmjgmi',

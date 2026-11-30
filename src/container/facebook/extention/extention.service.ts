@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import {BadRequestException, Injectable} from '@nestjs/common';
 import { PrismaService } from "../../../prisma/prisma.service";
 
 @Injectable()
@@ -53,6 +53,55 @@ export class ExtentionService {
         // =======================
 
         return await this.getConfigs(
+            user.id
+        );
+    }
+
+    async getConfigTotal(email: string) {
+
+        const user = await this.findUser(email);
+
+        // =======================
+        // USER NOT FOUND
+        // =======================
+
+        if(!user){
+            return [];
+        }
+
+        // =======================
+        // CHECK EXPIRED
+        // =======================
+
+        const isExpired =
+            this.isExpired(user.endDate);
+
+        // =======================
+        // AUTO UPDATE STATUS
+        // =======================
+
+        if(isExpired){
+
+            await this.disableUser(
+                user.id
+            );
+
+            return [];
+        }
+
+        // =======================
+        // USER BLOCKED
+        // =======================
+
+        if(!user.status){
+            return [];
+        }
+
+        // =======================
+        // GET CONFIG
+        // =======================
+
+        return await this.getConfigTotals(
             user.id
         );
     }
@@ -139,6 +188,37 @@ export class ExtentionService {
         return configs.map(
             this.mapRow
         );
+    }
+
+    // =========================
+    // GET CONFIGS
+    // =========================
+
+    private async getConfigTotals(
+        userId: bigint
+    ){
+        const configs =
+            await this.prisma
+                .configTotal
+                .findFirst({
+                    where: {
+                        userId,
+                    },
+
+                    orderBy: {
+                        id: 'asc'
+                    }
+
+                });
+
+        if (!configs) {
+            throw new BadRequestException('Không tìm thấy bản ghi!');
+        }
+        return {
+            result: configs.result,
+            total: configs.total,
+
+        };
     }
 
     // =========================
