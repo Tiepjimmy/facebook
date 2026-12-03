@@ -3,7 +3,6 @@ import { PrismaService } from "../../../prisma/prisma.service";
 import { ListDto }  from "../config-total/dto/list.dto";
 import { ROLE } from "../../../common/constants/role";
 import { CreateConfigTotalDto } from "../config-total/dto/create.dto";
-import { isCurrencyCode } from "../../../common/constants/currency";
 
 @Injectable()
 export class ConfigTotalService {
@@ -43,7 +42,6 @@ export class ConfigTotalService {
             id: item.id,
             result: item.result,
             total: item.total,
-            currency: item.currency,
             createdAt: item.createdAt,
             updatedAt: item.updatedAt,
         }));
@@ -73,8 +71,7 @@ export class ConfigTotalService {
             data: {
                 userId: user.id,
                 result: dto.result,
-                total: dto.total,
-                currency: this.parseCurrency(dto.currency)
+                total: dto.total
             }
         });
     }
@@ -94,25 +91,9 @@ export class ConfigTotalService {
             },
             data: {
                 result: dto.result,
-                total: dto.total,
-                currency: this.parseCurrency(dto.currency)
+                total: dto.total
             }
         });
-    }
-
-    // undefined => giữ nguyên (update) / dùng default của DB (create)
-    private parseCurrency(value: unknown) {
-        if (value === undefined || value === null) {
-            return undefined;
-        }
-
-        const code = String(value).toUpperCase();
-
-        if (!isCurrencyCode(code)) {
-            throw new BadRequestException('Đơn vị tiền tệ không hợp lệ (VND hoặc USD)!');
-        }
-
-        return code;
     }
 
     async remove(id: string) {

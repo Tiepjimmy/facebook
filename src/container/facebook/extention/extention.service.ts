@@ -1,10 +1,5 @@
 import {BadRequestException, Injectable} from '@nestjs/common';
 import { PrismaService } from "../../../prisma/prisma.service";
-import {
-    CURRENCY_SYMBOL,
-    DEFAULT_CURRENCY,
-    isCurrencyCode
-} from "../../../common/constants/currency";
 
 @Injectable()
 export class ExtentionService {
@@ -109,36 +104,6 @@ export class ExtentionService {
         return await this.getConfigTotals(
             user.id
         );
-    }
-
-    // =========================
-    // GET CURRENCY (đ / $)
-    // =========================
-
-    async getCurrency(email: string) {
-
-        const user = await this.findUser(email);
-
-        const config = user
-            ? await this.prisma.configTotal.findFirst({
-                where: {
-                    userId: user.id
-                },
-                orderBy: {
-                    id: 'asc'
-                }
-            })
-            : null;
-
-        // Chưa cấu hình => mặc định VND (đ)
-        const currency = isCurrencyCode(config?.currency)
-            ? config.currency
-            : DEFAULT_CURRENCY;
-
-        return {
-            currency,
-            symbol: CURRENCY_SYMBOL[currency]
-        };
     }
 
     // =========================
