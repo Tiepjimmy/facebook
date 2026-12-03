@@ -27,4 +27,13 @@ export class ExtentionController {
         return this.extentionService
             .getConfigTotal(dto.email);
     }
+
+    @Post('getCurrency')
+    async getCurrency(
+        @Body() dto: LoginDto
+    ){
+
+        return this.extentionService
+            .getCurrency(dto.email);
+    }
 }
